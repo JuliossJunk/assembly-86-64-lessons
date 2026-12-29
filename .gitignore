@@ -1,0 +1,11 @@
+/archive/
+/learning/
+/Assembly_Interactive_RU.html
+Assembly-progress-*.json
+/node_modules/
+/.local/
+/test-results/
+*.tmp
+.env*
+.DS_Store
+Thumbs.db
