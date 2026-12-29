@@ -1,0 +1,97 @@
+/* Орбита */
+:root {
+  color-scheme: dark;
+  --ink: #f4f2ff;
+  --muted: #c0bdd6;
+  --blue: #85e6ff;
+  --teal: #80f7cf;
+  --bg: #100e20;
+  --paper: #19172d;
+  --line: #39364f;
+  --dark: #0b141a;
+  --green: #83ffc1;
+  --red: #ff9baf;
+  --pink: #ff96cc;
+  --mono: "JetBrains Mono", Consolas, monospace;
+  --body: "Golos Text", "Segoe UI", sans-serif;
+  --display: Unbounded, var(--body);
+}
+body,
+select,
+input,
+#termCard {
+  font-family: var(--body);
+}
+body {
+  font-size: 17px;
+  line-height: 1.65;
+  scrollbar-color: #55516f var(--bg);
+}
+::selection {
+  background: #634197;
+  color: white;
+}
+:focus-visible,
+.code:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.code:focus-visible {
+  outline-offset: -2px;
+}
+button,
+input,
+select {
+  accent-color: var(--green);
+}
+.layout {
+  max-width: 1536px;
+  grid-template-columns: 284px minmax(0, 1fr);
+}
+.sidebar {
+  background: #151226;
+  border-right: 1px solid var(--line);
+  padding: 26px 20px;
+  scrollbar-width: thin;
+  color: var(--muted);
+}
+.brand {
+  font: 700 19px/1.35 var(--display);
+  letter-spacing: -0.05em;
+}
+.brand br {
+  display: none;
+}
+.brand span,
+.group,
+.hk,
+.diagram-title,
+.rw-codehead.python {
+  color: var(--pink);
+}
+.brand:before,
+.editor-title:before {
+  content: "›_";
+  color: var(--green);
+  font: 700 1em var(--mono);
+  margin-right: 8px;
+}
+.sub,
+.num,
+.sideprogress,
+#tools summary,
+footer,
+.caption,
+#termCount {
+  color: var(--muted);
+}
+.sub {
+  margin: 6px 0 18px;
+}
+.bar {
+  height: 5px;
+  background: #383352;
+}
+.bar > i {
+  background: var(--green);
+}

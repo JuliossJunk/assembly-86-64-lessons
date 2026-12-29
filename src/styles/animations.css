@@ -1,0 +1,40 @@
+@media (prefers-reduced-motion: no-preference) {
+  .typed {
+    animation: reveal var(--speed) steps(var(--chars)) both;
+  }
+  .typed:after {
+    content: "";
+    position: absolute;
+    top: 0.24em;
+    left: var(--end);
+    height: 1.1em;
+    width: 0.6em;
+    background: currentColor;
+    box-shadow: 0 0 7px currentColor;
+    animation:
+      travelCursor var(--speed) steps(var(--chars)) both,
+      fadeCursor 0.46s steps(1) var(--speed) 2 forwards;
+  }
+  @keyframes reveal {
+    from {
+      clip-path: inset(-4px calc(100% - 1ch) -4px 0);
+    }
+    to {
+      clip-path: inset(-4px 0 -4px 0);
+    }
+  }
+  @keyframes travelCursor {
+    from {
+      left: 0;
+    }
+    to {
+      left: var(--end);
+    }
+  }
+  @keyframes fadeCursor {
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+}

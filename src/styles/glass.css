@@ -1,0 +1,384 @@
+/* Выдвижная навигация и стекло */
+:root {
+  --panel: 310px;
+  --rim: rgba(207, 218, 255, 0.24);
+  --veil: linear-gradient(
+    137deg,
+    #ffffff17,
+    transparent 28%,
+    #7d65ca0c 64%,
+    #79ffd909
+  );
+  --frost: blur(26px) saturate(165%);
+  --lift:
+    inset 0 1px 0 #ffffff26, inset 1px 0 0 #ffffff0f, 0 16px 46px #05021450;
+}
+body {
+  background:
+    radial-gradient(ellipse 420px 500px at 0 10%, #57366e66, transparent),
+    radial-gradient(ellipse 420px 490px at 4% 92%, #11676855, transparent),
+    var(--bg);
+  background-attachment: fixed;
+}
+.layout {
+  display: block;
+  max-width: none;
+  padding-left: 56px;
+}
+:root {
+  --drawer-left: max(12px, calc(50vw - 646px));
+}
+html {
+  scrollbar-gutter: stable;
+}
+.main {
+  max-width: 1260px;
+  margin: auto;
+}
+#side,
+#lexicon,
+#termCard,
+#menu {
+  background: var(--veil), #1b1933;
+  border: 1px solid var(--rim);
+  box-shadow: var(--lift);
+  border-radius: 23px;
+}
+#side {
+  position: fixed;
+  inset: 12px auto 12px var(--drawer-left);
+  width: calc(var(--panel) - 12px);
+  height: auto;
+  padding: 0 16px 20px;
+  z-index: 31;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9187b676 transparent;
+  color: #dfdeef;
+  scroll-padding-top: 72px;
+}
+#side .navlist,
+#side #courseReset {
+  display: block;
+}
+#side .nav {
+  color: #e8e7f6;
+}
+#side .nav.active,
+#side .nav:hover {
+  background: #96fbd316;
+  color: var(--green);
+}
+#side .nav.active {
+  box-shadow: inset 3px 0 var(--green);
+}
+#side #tools button:not(#nextWork),
+#side #tools label,
+#side #courseReset {
+  background: #e5e9ff0d;
+  border-color: #c5ccff38;
+}
+#side #tools #amdLink {
+  border-left-color: var(--pink);
+}
+#side #tools #termOpen {
+  border-left-color: var(--teal);
+}
+#side #tools button:hover,
+#side #courseReset:hover {
+  background: #e0fff61a;
+  border-color: var(--green);
+}
+#side #tools #nextWork:hover {
+  background: var(--green);
+}
+#side .sub,
+#side .num,
+#side .sideprogress,
+#side #place,
+#side #tools summary {
+  color: #d0cfe6;
+}
+#side .nav.active .num {
+  color: var(--green);
+}
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 10px 16px 6px;
+  margin: 0 -16px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+#side.scrolled .panelHead {
+  background: linear-gradient(120deg, #302b46, #1d1b36);
+  box-shadow: 0 1px 0 #ffffff20;
+}
+#side .brand {
+  font-size: clamp(15px, 1.35vw, 18px);
+}
+#side .sub {
+  margin-top: 0;
+}
+#menu,
+#hideNav {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  color: #e5fff7;
+  border-radius: 15px;
+  flex: none;
+}
+#hideNav {
+  background: #d7eaff0b;
+  border: 1px solid #dfeaff26;
+}
+#menu {
+  position: fixed;
+  z-index: 26;
+  left: var(--drawer-left);
+  top: 15px;
+}
+#menu:hover,
+#hideNav:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+#menu svg,
+#hideNav svg {
+  width: 22px;
+  height: 22px;
+}
+#menu[hidden],
+#shade[hidden] {
+  display: none;
+}
+#shade {
+  position: fixed;
+  inset: 0;
+  background: #0505171c;
+  z-index: 30;
+}
+.navHidden #side {
+  transform: translateX(calc(-100% - var(--drawer-left) - 12px));
+  visibility: hidden;
+}
+#lexicon {
+  width: min(650px, calc(100vw - 24px));
+  max-height: 90dvh;
+  padding: 18px 22px 22px;
+  overflow: auto;
+  color: #f6f7ff;
+}
+#lexicon::backdrop {
+  background: #06041938;
+}
+#lexicon .ahead {
+  position: static;
+  background: none;
+  padding: 0 0 14px;
+  border: 0;
+  color: #fff;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#lexicon .ahead b {
+  font: 600 clamp(15px, 3vw, 19px)/1.4 var(--display);
+  letter-spacing: -0.03em;
+}
+#lexicon #termClose,
+#lexicon #termSearch {
+  background: #11132e66;
+  border: 1px solid var(--rim);
+  border-radius: 13px;
+  color: var(--ink);
+}
+#lexicon #termSearch {
+  padding: 12px 14px;
+}
+#termSearch::placeholder {
+  color: #c6c5dc;
+}
+#lexicon #termCount {
+  margin: 10px 0 4px;
+  color: #dcdbef;
+}
+#lexicon #termList {
+  height: min(54dvh, 520px);
+  scrollbar-width: thin;
+}
+#lexicon #termList article {
+  border-color: #ffffff20;
+  padding: 14px 4px;
+}
+#termCard {
+  border-radius: 18px;
+  padding: 16px 18px;
+  color: #f1f0ff;
+  line-height: 1.55;
+}
+#termCard b,
+#termList b {
+  color: #94ffd4;
+}
+#termCard strong {
+  line-height: 1.4;
+  margin: 5px 0 8px;
+}
+@supports (
+  (backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))
+) {
+  #side,
+  #lexicon,
+  #termCard,
+  #menu {
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
+    background: var(--veil), rgba(22, 20, 46, 0.68);
+  }
+  #menu {
+    background: var(--veil), rgba(21, 19, 45, 0.76);
+  }
+  #termCard,
+  #lexicon {
+    text-shadow: 0 1px 3px #070621;
+  }
+  #side,
+  #lexicon,
+  #termCard {
+    --frost: blur(6px) saturate(155%);
+    background: var(--veil), rgba(14, 13, 39, 0.43);
+  }
+  #side .nav,
+  #side .sub,
+  #side .sideprogress,
+  #side #place,
+  #side #tools summary {
+    text-shadow: 0 1px 3px #070621;
+  }
+  #side #tools button:not(#nextWork),
+  #side #tools label,
+  #side #courseReset {
+    background: #13142654;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  #side,
+  #lexicon,
+  #termCard,
+  #menu {
+    background: #1b1933;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .navReady #side {
+    transition:
+      transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s;
+  }
+  .navReady.navHidden #side {
+    transition-delay: 0s, 0.26s;
+  }
+  #termCard:not([hidden]),
+  #lexicon[open] {
+    animation: glassIn 0.16s ease-out;
+  }
+  @keyframes glassIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+@media (max-width: 1100px) {
+  :root {
+    --panel: 280px;
+  }
+}
+@media (max-width: 960px) {
+  :root {
+    --panel: min(350px, 94vw);
+  }
+  .layout {
+    padding: 0;
+  }
+  html:not(.navHidden) {
+    overflow: hidden;
+  }
+  #shade {
+    background: #05051740;
+  }
+  #side {
+    inset: 8px auto 8px 8px;
+    width: calc(var(--panel) - 8px);
+    padding: 0 14px 18px;
+  }
+  #side .brand {
+    font-size: 17px;
+  }
+  #side #tools {
+    grid-template-columns: 1fr;
+  }
+  #side #tools button {
+    font-size: 14px;
+  }
+  #side .nav,
+  #side #tools button {
+    min-height: 44px;
+  }
+  .main {
+    padding-top: 0;
+  }
+  .crumb {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    min-height: 62px;
+    padding: 8px 0 8px 52px;
+    font-size: 12px;
+  }
+  .crumb:before {
+    content: "";
+    position: absolute;
+    inset: 0 -20px;
+    z-index: -1;
+    background: var(--bg);
+    border-bottom: 1px solid #ffffff14;
+  }
+  .panelHead {
+    padding-inline: 14px;
+    margin-inline: -14px;
+  }
+  .main {
+    padding-inline: 20px;
+  }
+  #menu {
+    top: 9px;
+  }
+  html {
+    scroll-padding-top: 68px;
+  }
+  #lexicon {
+    padding: 14px;
+  }
+  #lexicon #termClose {
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 360px) {
+  #side .brand {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,16 @@
+[
+  "introduction",
+  "registers",
+  "bits",
+  "memory",
+  "flags",
+  "x86-64",
+  "branches",
+  "loops",
+  "arithmetic",
+  "arrays",
+  "stack",
+  "syscalls",
+  "practice",
+  "project"
+]

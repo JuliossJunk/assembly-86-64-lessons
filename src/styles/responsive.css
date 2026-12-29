@@ -1,0 +1,222 @@
+@container (max-width:780px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .state {
+    border: 0;
+  }
+  .reggrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  }
+  .rw-grid,
+  .rw-codegrid {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width:610px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 0 6px;
+  }
+  .sky {
+    grid-row: 1;
+    height: 125px;
+  }
+  .hero h1 {
+    font-size: clamp(20px, 5.9cqw, 30px);
+  }
+  .card {
+    padding: 16px;
+  }
+  .lab {
+    padding: 0;
+  }
+  .lab-head,
+  .results {
+    padding: 16px;
+  }
+  .diagram {
+    padding: 12px;
+  }
+  .term td,
+  .term th {
+    padding: 7px 5px;
+    font-size: 13px;
+  }
+  .flow {
+    gap: 7px;
+  }
+  .node {
+    padding: 9px;
+  }
+  .code {
+    font-size: 14px;
+    min-height: 310px;
+  }
+  .card h2 {
+    font-size: clamp(16px, 4.7cqw, 20px);
+  }
+  .rw-case h3 {
+    margin-right: 0;
+  }
+  .rw-symbol {
+    margin-left: 8px;
+  }
+  .editor-title {
+    font-size: 12px;
+  }
+  .reggrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reg {
+    font-size: 12px;
+  }
+  .btns .btn {
+    flex: auto;
+  }
+  .bottom {
+    gap: 10px;
+  }
+}
+@media (max-width: 1050px) {
+  .layout {
+    grid-template-columns: 235px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 20px 14px;
+  }
+  .main {
+    padding: 20px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .layout {
+    display: block;
+  }
+  .sidebar {
+    position: relative;
+    height: auto;
+    padding: 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .navlist {
+    display: none;
+  }
+  .sidebar.open .navlist {
+    display: block;
+  }
+  .mobiletoggle {
+    display: block;
+    margin: 0;
+    width: 100%;
+  }
+  .sidebar:not(.open) #courseReset {
+    display: none;
+  }
+  .main {
+    padding: 16px;
+  }
+  .sub {
+    margin-bottom: 10px;
+  }
+  .sideprogress {
+    margin-bottom: 8px;
+  }
+  #tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  #tools details,
+  #place {
+    grid-column: 1/-1;
+  }
+  #tools button {
+    display: block;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  #tools #codeStop {
+    display: block;
+  }
+  #tools button,
+  .btn,
+  .nav,
+  .opt,
+  .hbtn button,
+  .mobiletoggle {
+    min-height: 44px;
+  }
+  .crumb {
+    margin-bottom: 10px;
+  }
+  body {
+    font-size: 16px;
+  }
+}
+@media (max-width: 380px) {
+  .main {
+    padding: 12px;
+  }
+  .editor-title span:last-child {
+    font-size: 11px;
+  }
+  .term th,
+  .term td {
+    font-size: 12px;
+  }
+  .card {
+    padding: 13px;
+  }
+  .lab {
+    padding: 0;
+  }
+  .reg {
+    padding: 5px;
+  }
+  .btns .btn {
+    padding: 9px;
+  }
+  .hero h1 {
+    font-size: 19px;
+  }
+}
+
+.brand span {
+  margin-right: 0.22em;
+}
+.brand {
+  letter-spacing: -0.035em;
+}
+.hero h1 {
+  letter-spacing: -0.03em;
+}
+.card h2 {
+  letter-spacing: -0.02em;
+}
+.card > .note:first-child {
+  max-width: none;
+}
+.card p code {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+@container (min-width:781px) {
+  .lab {
+    overflow: clip;
+  }
+  .edit-area {
+    align-self: start;
+    position: sticky;
+    top: 0;
+  }
+  .code {
+    min-height: clamp(390px, 58vh, 680px);
+  }
+}
